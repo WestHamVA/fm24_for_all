@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FM24 Export Payload v0.0.1",
+  "type": "object",
+  "required": ["version", "squad_target", "player_count", "players"],
+  "properties": {
+    "version": { "type": "string", "const": "0.0.1" },
+    "squad_target": {
+      "type": "object",
+      "required": ["total", "gk", "outfield", "min_hg"],
+      "properties": {
+        "total": { "type": "integer", "const": 25 },
+        "gk": { "type": "integer", "const": 3 },
+        "outfield": { "type": "integer", "const": 22 },
+        "min_hg": { "type": "integer", "const": 8 }
+      }
+    },
+    "player_count": { "type": "integer", "minimum": 0 },
+    "players": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["Name", "Position", "Age", "HomeGrown"],
+        "properties": {
+          "Name": { "type": "string" },
+          "Position": { "type": "string" },
+          "Age": { "type": "string" },
+          "HomeGrown": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}
