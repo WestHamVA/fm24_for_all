@@ -1,3 +1,5 @@
+name: FM24 v0.0.1 Smoke Test
+
 on:
   push:
     branches: [test, main]
@@ -10,3 +12,55 @@ on:
       - "scripts/**"
       - "data/exports/**"
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Run v0.0.1 ingest and schema check
+        run: |
+          set -euo pipefail
+          SAMPLE_CSV="data/exports/sample.csv"
+          if [ ! -f "$SAMPLE_CSV" ]; then
+            mkdir -p data/exports
+            printf "Name,Position,Age,HomeGrown\nSample Player,MC,24,HGN\n" > "$SAMPLE_CSV"
+          fi
+
+          python3 scripts/v0.0.1/ingest_fm_export.py "$SAMPLE_CSV" "${RUNNER_TEMP}/fm24_v0_0_1.json"
+
+          python3 - <<'EOF'
+          import json
+          import os
+          from pathlib import Path
+
+          out_path = Path(os.environ["RUNNER_TEMP"]) / "fm24_v0_0_1.json"
+          payload = json.loads(out_path.read_text(encoding="utf-8"))
+          schema = json.loads(Path("scripts/v0.0.1/schema.json").read_text(encoding="utf-8"))
+
+          assert payload["version"] == schema["properties"]["version"]["const"]
+          expected_target = {
+              k: v["const"]
+              for k, v in schema["properties"]["squad_target"]["properties"].items()
+          }
+          assert payload["squad_target"] == expected_target
+
+          req = set(schema["properties"]["players"]["items"]["required"])
+          for player in payload["players"]:
+              missing = req - set(player.keys())
+              assert not missing, f"Missing keys: {missing}"
+
+          print(f"OK: {payload['player_count']} players match v0.0.1 schema")
+          EOF
