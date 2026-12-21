@@ -1,0 +1,12 @@
+on:
+  push:
+    branches: [test, main]
+    paths:
+      - "scripts/**"
+      - "data/exports/**"
+  pull_request:
+    branches: [test, main]
+    paths:
+      - "scripts/**"
+      - "data/exports/**"
+  workflow_dispatch:

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local outputs & scratch files
+/tmp/
+data/processed/
+*.tmp
+
+# Gemini CLI / GitHub App local artifacts
+.gemini/
+gha-creds-*.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
