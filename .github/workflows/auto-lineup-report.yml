@@ -1,0 +1,41 @@
+name: Auto-Generate FM24 Lineup Reports
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/exports/current_squad.html"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-reports:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Generate reports
+        run: python3 scripts/v0.0.2/generate_lineup_report.py
+
+      - name: Commit updated reports folder
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/latest_lineups.md reports/lineups_current_squad.json
+          if git diff --cached --quiet; then
+            echo "No changes to reports/."
+          else
+            git commit -m "chore: auto-update FM24 reports from current_squad.html [skip ci]"
+            git push origin main
+          fi
