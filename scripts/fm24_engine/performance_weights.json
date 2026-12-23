@@ -1,0 +1,294 @@
+{
+  "version": "0.0.8",
+  "description": "Per-role FM24 per-90 performance weights with hard 270-min gate and Empirical-Bayes shrinkage (K=900 mins) toward role prior 13.0.",
+  "blend_config": {
+    "senior_max_perf_share": 0.35,
+    "youth_max_perf_share": 0.15,
+    "scouted_max_perf_share": 0.35,
+    "min_sample_mins": 270,
+    "shrinkage_k_mins": 900,
+    "role_prior_score": 13.0,
+    "full_confidence_mins": 1800
+  },
+  "metric_anchors": {
+    "xSv %": [
+      58.0,
+      82.0
+    ],
+    "Hdrs W/90": [
+      0.5,
+      6.5
+    ],
+    "Poss Won/90": [
+      4.0,
+      18.0
+    ],
+    "Blk/90": [
+      0.05,
+      1.3
+    ],
+    "Int/90": [
+      0.3,
+      3.0
+    ],
+    "Tck/90": [
+      0.4,
+      3.8
+    ],
+    "Drb/90": [
+      0.1,
+      4.2
+    ],
+    "Pr passes/90": [
+      1.5,
+      10.5
+    ],
+    "Sprints/90": [
+      4.0,
+      20.0
+    ],
+    "Cr C/A": [
+      0.0,
+      32.0
+    ],
+    "K Ps/90": [
+      0.1,
+      3.5
+    ],
+    "Ch C/90": [
+      0.0,
+      1.2
+    ],
+    "Pas %": [
+      74.0,
+      94.0
+    ],
+    "xA/90": [
+      0.02,
+      0.45
+    ],
+    "Poss Lost/90": [
+      4.0,
+      18.0
+    ],
+    "xG/90": [
+      0.02,
+      0.75
+    ],
+    "NP-xG/90": [
+      0.02,
+      0.68
+    ],
+    "ShT/90": [
+      0.05,
+      2.2
+    ],
+    "Shot/90": [
+      0.2,
+      4.2
+    ]
+  },
+  "metric_labels": {
+    "xSv %": "xSv%",
+    "Hdrs W/90": "HdrsW/90",
+    "Poss Won/90": "PossW/90",
+    "Blk/90": "Blk/90",
+    "Int/90": "Int/90",
+    "Tck/90": "Tck/90",
+    "Drb/90": "Drb/90",
+    "Pr passes/90": "PrPass/90",
+    "Sprints/90": "Sprints/90",
+    "Cr C/A": "Cr%",
+    "K Ps/90": "KPs/90",
+    "Ch C/90": "ChC/90",
+    "Pas %": "Pas%",
+    "xA/90": "xA/90",
+    "Poss Lost/90": "PossLost/90",
+    "xG/90": "xG/90",
+    "NP-xG/90": "NP-xG/90",
+    "ShT/90": "ShT/90",
+    "Shot/90": "Shot/90"
+  },
+  "role_perf_weights": {
+    "SK(Su)": {
+      "xSv %": 3.5,
+      "Pas %": 1.5,
+      "Pr passes/90": 0.6,
+      "Poss Lost/90": -0.5
+    },
+    "CD(De)": {
+      "Hdrs W/90": 1.8,
+      "Poss Won/90": 1.6,
+      "Blk/90": 1.3,
+      "Int/90": 1.3,
+      "Tck/90": 1.1,
+      "Pas %": 0.8,
+      "Poss Lost/90": -0.8
+    },
+    "BPD(De)": {
+      "Pr passes/90": 1.8,
+      "Pas %": 1.5,
+      "Poss Won/90": 1.3,
+      "Hdrs W/90": 1.2,
+      "Int/90": 1.1,
+      "Blk/90": 0.9,
+      "Tck/90": 0.8,
+      "Poss Lost/90": -0.9
+    },
+    "WCB(De)": {
+      "Poss Won/90": 1.5,
+      "Tck/90": 1.4,
+      "Int/90": 1.3,
+      "Pr passes/90": 1.2,
+      "Sprints/90": 1.1,
+      "Hdrs W/90": 1.1,
+      "Pas %": 0.9,
+      "Poss Lost/90": -0.7
+    },
+    "FB(Su)": {
+      "Tck/90": 1.3,
+      "Int/90": 1.2,
+      "Poss Won/90": 1.2,
+      "Sprints/90": 1.3,
+      "Pr passes/90": 1.2,
+      "Cr C/A": 1.0,
+      "K Ps/90": 0.9,
+      "Pas %": 0.7,
+      "Poss Lost/90": -0.7
+    },
+    "WB(Su)": {
+      "Sprints/90": 1.6,
+      "Pr passes/90": 1.3,
+      "Cr C/A": 1.3,
+      "xA/90": 1.3,
+      "K Ps/90": 1.2,
+      "Drb/90": 1.1,
+      "Tck/90": 1.0,
+      "Int/90": 0.9,
+      "Poss Lost/90": -0.6
+    },
+    "WB(At)": {
+      "Sprints/90": 1.7,
+      "xA/90": 1.6,
+      "K Ps/90": 1.4,
+      "Cr C/A": 1.4,
+      "Drb/90": 1.3,
+      "Ch C/90": 1.2,
+      "Pr passes/90": 1.1,
+      "Tck/90": 0.7,
+      "Poss Lost/90": -0.5
+    },
+    "IWB(De)": {
+      "Pas %": 1.6,
+      "Pr passes/90": 1.5,
+      "Poss Won/90": 1.4,
+      "Int/90": 1.3,
+      "Tck/90": 1.2,
+      "Sprints/90": 0.9,
+      "Poss Lost/90": -1.0
+    },
+    "DM(De)": {
+      "Poss Won/90": 1.7,
+      "Int/90": 1.6,
+      "Tck/90": 1.5,
+      "Pas %": 1.3,
+      "Pr passes/90": 1.0,
+      "Blk/90": 0.9,
+      "Hdrs W/90": 0.7,
+      "Poss Lost/90": -1.0
+    },
+    "DLP(Su)": {
+      "Pr passes/90": 1.9,
+      "Pas %": 1.6,
+      "K Ps/90": 1.4,
+      "Ch C/90": 1.1,
+      "xA/90": 1.0,
+      "Poss Won/90": 1.0,
+      "Int/90": 0.9,
+      "Poss Lost/90": -1.0
+    },
+    "DLP(De)": {
+      "Pr passes/90": 1.8,
+      "Pas %": 1.7,
+      "Poss Won/90": 1.3,
+      "Int/90": 1.2,
+      "Tck/90": 1.1,
+      "K Ps/90": 1.0,
+      "Poss Lost/90": -1.1
+    },
+    "BBM(Su)": {
+      "Sprints/90": 1.5,
+      "Poss Won/90": 1.4,
+      "Pr passes/90": 1.4,
+      "Tck/90": 1.2,
+      "Int/90": 1.0,
+      "K Ps/90": 1.0,
+      "NP-xG/90": 0.9,
+      "Drb/90": 0.8,
+      "Poss Lost/90": -0.7
+    },
+    "MEZ(Su)": {
+      "Pr passes/90": 1.5,
+      "K Ps/90": 1.5,
+      "xA/90": 1.4,
+      "Drb/90": 1.3,
+      "Sprints/90": 1.3,
+      "Ch C/90": 1.2,
+      "NP-xG/90": 1.1,
+      "Poss Won/90": 0.8,
+      "Poss Lost/90": -0.6
+    },
+    "AP(Su)": {
+      "K Ps/90": 1.8,
+      "Ch C/90": 1.6,
+      "xA/90": 1.6,
+      "Pr passes/90": 1.5,
+      "Drb/90": 1.2,
+      "Pas %": 1.1,
+      "NP-xG/90": 0.8,
+      "Poss Lost/90": -0.7
+    },
+    "IF(At)": {
+      "NP-xG/90": 1.9,
+      "xG/90": 1.4,
+      "ShT/90": 1.5,
+      "Drb/90": 1.5,
+      "Sprints/90": 1.3,
+      "Shot/90": 1.1,
+      "xA/90": 1.0,
+      "K Ps/90": 0.9,
+      "Poss Lost/90": -0.4
+    },
+    "IW(Su)": {
+      "xA/90": 1.6,
+      "K Ps/90": 1.5,
+      "Ch C/90": 1.4,
+      "Drb/90": 1.4,
+      "Pr passes/90": 1.3,
+      "Sprints/90": 1.2,
+      "NP-xG/90": 1.0,
+      "Poss Lost/90": -0.5
+    },
+    "AF(At)": {
+      "NP-xG/90": 2.0,
+      "xG/90": 1.5,
+      "ShT/90": 1.6,
+      "Shot/90": 1.2,
+      "Sprints/90": 1.3,
+      "Drb/90": 1.0,
+      "xA/90": 0.7,
+      "Poss Lost/90": -0.3
+    },
+    "DLF(Su)": {
+      "K Ps/90": 1.5,
+      "xA/90": 1.5,
+      "Ch C/90": 1.3,
+      "NP-xG/90": 1.4,
+      "Pr passes/90": 1.1,
+      "ShT/90": 1.0,
+      "Hdrs W/90": 0.9,
+      "Pas %": 0.9,
+      "Poss Lost/90": -0.5
+    }
+  }
+}
