@@ -1,0 +1,14 @@
+{
+  "package": "fm-for-all",
+  "version": "0.0.4",
+  "timestamp": "2026-12-22_2224_EST",
+  "folder": "releases/v0.0.4_2026-12-22_2224_EST",
+  "includes": [
+    "scripts/v0.0.2/tactics_presets.json",
+    "scripts/v0.0.2/role_weights.json",
+    "scripts/v0.0.2/score_squad.py",
+    "reports/fm24_v0_0_2_squad_audit_report.md",
+    "data/processed/scores_v0_0_2.json",
+    "data/processed/lineups_current_squad.json"
+  ]
+}
