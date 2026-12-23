@@ -1,0 +1,505 @@
+{
+  "version": "0.0.3-preview",
+  "source": "current_squad.html",
+  "squad_size": 25,
+  "formations": {
+    "4-2-3-1": {
+      "xi": [
+        {
+          "slot": "GK",
+          "name": "Guillaume Restes",
+          "pos": "GK",
+          "role_score": 15.56,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "DL",
+          "name": "Landry Bamba",
+          "pos": "D (LC), M (L)",
+          "role_score": 14.85,
+          "joker": true,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "DCL",
+          "name": "Tylel Tati",
+          "pos": "D (RC), DM",
+          "role_score": 14.32,
+          "joker": true,
+          "inf": "Agn"
+        },
+        {
+          "slot": "DCR",
+          "name": "Edon Muscatt",
+          "pos": "D (LC)",
+          "role_score": 15.32,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "DR",
+          "name": "Jorge Sempere",
+          "pos": "D (RC), DM, M (C)",
+          "role_score": 13.89,
+          "joker": true,
+          "inf": ""
+        },
+        {
+          "slot": "DML",
+          "name": "Sergio Hern\u00e1ndez",
+          "pos": "M (RC), AM (C), ST (C)",
+          "role_score": 14.24,
+          "joker": true,
+          "inf": ""
+        },
+        {
+          "slot": "DMR",
+          "name": "Jo\u00e3o Neves",
+          "pos": "DM, M (C), AM (RC)",
+          "role_score": 15.69,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "AML",
+          "name": "Tobias Pr\u00fcnster",
+          "pos": "M/AM (RL)",
+          "role_score": 15.53,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "AMC",
+          "name": "Ramdane Khellaf",
+          "pos": "M (C), AM (RC)",
+          "role_score": 15.37,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "AMR",
+          "name": "Davi",
+          "pos": "AM (RL), ST (C)",
+          "role_score": 15.43,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "ST",
+          "name": "Nelson Weiper",
+          "pos": "AM (L), ST (C)",
+          "role_score": 15.57,
+          "joker": false,
+          "inf": ""
+        }
+      ],
+      "bench_9": [
+        {
+          "slot": "GK_SUB",
+          "name": "Amar Balti\u0107",
+          "pos": "GK",
+          "score": 14.93,
+          "joker": false,
+          "inf": "Spt"
+        },
+        {
+          "slot": "SUB",
+          "name": "Jos\u00e9 Meza",
+          "pos": "D (LC), M (L)",
+          "score": 18.04,
+          "joker": true,
+          "inf": ""
+        },
+        {
+          "slot": "SUB",
+          "name": "Nathan De Cat",
+          "pos": "DM, M (C)",
+          "score": 14.43,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "SUB",
+          "name": "Stefan Jacko",
+          "pos": "AM (LC), ST (C)",
+          "score": 14.23,
+          "joker": false,
+          "inf": "PR"
+        },
+        {
+          "slot": "SUB",
+          "name": "Diego Ferro",
+          "pos": "D/WB (R)",
+          "score": 13.79,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "SUB",
+          "name": "Luka Vu\u0161kovi\u0107",
+          "pos": "D (C), DM",
+          "score": 13.73,
+          "joker": false,
+          "inf": "Unh"
+        },
+        {
+          "slot": "SUB",
+          "name": "Gabriel Longo",
+          "pos": "D (C), DM, M (C)",
+          "score": 13.47,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "SUB",
+          "name": "Semm Renders",
+          "pos": "D (RL), WB (R)",
+          "score": 13.08,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "SUB",
+          "name": "Adam Edwards",
+          "pos": "M/AM (L)",
+          "score": 12.83,
+          "joker": false,
+          "inf": ""
+        }
+      ]
+    },
+    "3-5-2": {
+      "xi": [
+        {
+          "slot": "GK",
+          "name": "Guillaume Restes",
+          "pos": "GK",
+          "role_score": 15.56,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "CB_L",
+          "name": "Tylel Tati",
+          "pos": "D (RC), DM",
+          "role_score": 15.43,
+          "joker": true,
+          "inf": "Agn"
+        },
+        {
+          "slot": "CB_C",
+          "name": "Edon Muscatt",
+          "pos": "D (LC)",
+          "role_score": 15.86,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "CB_R",
+          "name": "Landry Bamba",
+          "pos": "D (LC), M (L)",
+          "role_score": 14.76,
+          "joker": true,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "WBL",
+          "name": "Sergio Hern\u00e1ndez",
+          "pos": "M (RC), AM (C), ST (C)",
+          "role_score": 14.52,
+          "joker": true,
+          "inf": ""
+        },
+        {
+          "slot": "CM1",
+          "name": "Jo\u00e3o Neves",
+          "pos": "DM, M (C), AM (RC)",
+          "role_score": 15.88,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "CM2",
+          "name": "Jorge Sempere",
+          "pos": "D (RC), DM, M (C)",
+          "role_score": 13.58,
+          "joker": true,
+          "inf": ""
+        },
+        {
+          "slot": "CM3",
+          "name": "Jos\u00e9 Meza",
+          "pos": "D (LC), M (L)",
+          "role_score": 13.27,
+          "joker": true,
+          "inf": ""
+        },
+        {
+          "slot": "WBR",
+          "name": "Tobias Pr\u00fcnster",
+          "pos": "M/AM (RL)",
+          "role_score": 14.99,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "ST1",
+          "name": "Davi",
+          "pos": "AM (RL), ST (C)",
+          "role_score": 15.27,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "ST2",
+          "name": "Nelson Weiper",
+          "pos": "AM (L), ST (C)",
+          "role_score": 14.91,
+          "joker": false,
+          "inf": ""
+        }
+      ],
+      "bench_9": [
+        {
+          "slot": "GK_SUB",
+          "name": "Amar Balti\u0107",
+          "pos": "GK",
+          "score": 14.93,
+          "joker": false,
+          "inf": "Spt"
+        },
+        {
+          "slot": "SUB",
+          "name": "Nathan De Cat",
+          "pos": "DM, M (C)",
+          "score": 14.43,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "SUB",
+          "name": "Stefan Jacko",
+          "pos": "AM (LC), ST (C)",
+          "score": 14.23,
+          "joker": false,
+          "inf": "PR"
+        },
+        {
+          "slot": "SUB",
+          "name": "Diego Ferro",
+          "pos": "D/WB (R)",
+          "score": 13.79,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "SUB",
+          "name": "Luka Vu\u0161kovi\u0107",
+          "pos": "D (C), DM",
+          "score": 13.73,
+          "joker": false,
+          "inf": "Unh"
+        },
+        {
+          "slot": "SUB",
+          "name": "Gabriel Longo",
+          "pos": "D (C), DM, M (C)",
+          "score": 13.47,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "SUB",
+          "name": "Ramdane Khellaf",
+          "pos": "M (C), AM (RC)",
+          "score": 13.24,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "SUB",
+          "name": "Semm Renders",
+          "pos": "D (RL), WB (R)",
+          "score": 13.08,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "SUB",
+          "name": "Adam Edwards",
+          "pos": "M/AM (L)",
+          "score": 12.83,
+          "joker": false,
+          "inf": ""
+        }
+      ]
+    },
+    "4-3-3": {
+      "xi": [
+        {
+          "slot": "GK",
+          "name": "Guillaume Restes",
+          "pos": "GK",
+          "role_score": 15.56,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "DL",
+          "name": "Landry Bamba",
+          "pos": "D (LC), M (L)",
+          "role_score": 14.62,
+          "joker": true,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "DCL",
+          "name": "Tylel Tati",
+          "pos": "D (RC), DM",
+          "role_score": 14.15,
+          "joker": true,
+          "inf": "Agn"
+        },
+        {
+          "slot": "DCR",
+          "name": "Sergio Hern\u00e1ndez",
+          "pos": "M (RC), AM (C), ST (C)",
+          "role_score": 13.12,
+          "joker": true,
+          "inf": ""
+        },
+        {
+          "slot": "DR",
+          "name": "Jo\u00e3o Neves",
+          "pos": "DM, M (C), AM (RC)",
+          "role_score": 15.67,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "CM1",
+          "name": "Jorge Sempere",
+          "pos": "D (RC), DM, M (C)",
+          "role_score": 13.38,
+          "joker": true,
+          "inf": ""
+        },
+        {
+          "slot": "CM2",
+          "name": "Nathan De Cat",
+          "pos": "DM, M (C)",
+          "role_score": 14.81,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "CM3",
+          "name": "Ramdane Khellaf",
+          "pos": "M (C), AM (RC)",
+          "role_score": 14.37,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "LW",
+          "name": "Davi",
+          "pos": "AM (RL), ST (C)",
+          "role_score": 15.88,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "ST",
+          "name": "Nelson Weiper",
+          "pos": "AM (L), ST (C)",
+          "role_score": 15.46,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "RW",
+          "name": "Stefan Jacko",
+          "pos": "AM (LC), ST (C)",
+          "role_score": 15.48,
+          "joker": false,
+          "inf": "PR"
+        }
+      ],
+      "bench_9": [
+        {
+          "slot": "GK_SUB",
+          "name": "Amar Balti\u0107",
+          "pos": "GK",
+          "score": 14.93,
+          "joker": false,
+          "inf": "Spt"
+        },
+        {
+          "slot": "SUB",
+          "name": "Jos\u00e9 Meza",
+          "pos": "D (LC), M (L)",
+          "score": 18.04,
+          "joker": true,
+          "inf": ""
+        },
+        {
+          "slot": "SUB",
+          "name": "Edon Muscatt",
+          "pos": "D (LC)",
+          "score": 15.26,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "SUB",
+          "name": "Tobias Pr\u00fcnster",
+          "pos": "M/AM (RL)",
+          "score": 14.43,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "SUB",
+          "name": "Diego Ferro",
+          "pos": "D/WB (R)",
+          "score": 13.79,
+          "joker": false,
+          "inf": ""
+        },
+        {
+          "slot": "SUB",
+          "name": "Luka Vu\u0161kovi\u0107",
+          "pos": "D (C), DM",
+          "score": 13.73,
+          "joker": false,
+          "inf": "Unh"
+        },
+        {
+          "slot": "SUB",
+          "name": "Gabriel Longo",
+          "pos": "D (C), DM, M (C)",
+          "score": 13.47,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "SUB",
+          "name": "Semm Renders",
+          "pos": "D (RL), WB (R)",
+          "score": 13.08,
+          "joker": false,
+          "inf": "Wnt"
+        },
+        {
+          "slot": "SUB",
+          "name": "Adam Edwards",
+          "pos": "M/AM (L)",
+          "score": 12.83,
+          "joker": false,
+          "inf": ""
+        }
+      ]
+    }
+  }
+}

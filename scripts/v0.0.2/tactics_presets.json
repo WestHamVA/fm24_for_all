@@ -1,0 +1,366 @@
+{
+  "version": "0.0.3",
+  "shared_spine": {
+    "mentality": "Positive",
+    "in_possession": {
+      "passing_directness": "Standard",
+      "tempo": "Slightly Higher",
+      "time_wasting": "Sometimes",
+      "final_third": "Work Ball Into Box"
+    },
+    "in_transition": {
+      "counter_press": true,
+      "counter_attack": true,
+      "gk_distribution": [
+        "Distribute to Centre-Backs",
+        "Distribute Quickly"
+      ]
+    },
+    "out_of_possession": {
+      "line_of_engagement": "High Press",
+      "defensive_line": "Higher",
+      "pressing_intensity": "More Often",
+      "prevent_short_gk_distribution": true,
+      "tackling": "Default"
+    }
+  },
+  "formations": {
+    "4-2-3-1": {
+      "width": "Fairly Wide",
+      "slots": [
+        {
+          "slot": "GK",
+          "stratum": "GK",
+          "role": "SK(Su)",
+          "weight_key": "GK",
+          "eligible": [
+            "GK"
+          ]
+        },
+        {
+          "slot": "DL",
+          "stratum": "DEF",
+          "role": "WB(Su)",
+          "weight_key": "FB",
+          "eligible": [
+            "D_L",
+            "WB_L"
+          ]
+        },
+        {
+          "slot": "DCL",
+          "stratum": "DEF",
+          "role": "CD(De)",
+          "weight_key": "CB",
+          "eligible": [
+            "D_C"
+          ]
+        },
+        {
+          "slot": "DCR",
+          "stratum": "DEF",
+          "role": "BPD(De)",
+          "weight_key": "CB",
+          "eligible": [
+            "D_C"
+          ]
+        },
+        {
+          "slot": "DR",
+          "stratum": "DEF",
+          "role": "FB(Su)",
+          "weight_key": "FB",
+          "eligible": [
+            "D_R",
+            "WB_R"
+          ]
+        },
+        {
+          "slot": "DMCL",
+          "stratum": "DM",
+          "role": "DM(De)",
+          "weight_key": "PIVOT",
+          "eligible": [
+            "DM",
+            "M_C"
+          ]
+        },
+        {
+          "slot": "DMCR",
+          "stratum": "DM",
+          "role": "DLP(Su)",
+          "weight_key": "PIVOT",
+          "eligible": [
+            "DM",
+            "M_C"
+          ]
+        },
+        {
+          "slot": "AML",
+          "stratum": "AM",
+          "role": "IF(At)",
+          "weight_key": "WINGER",
+          "eligible": [
+            "AM_L",
+            "M_L"
+          ]
+        },
+        {
+          "slot": "AMC",
+          "stratum": "AM",
+          "role": "AP(Su)",
+          "weight_key": "AMC",
+          "eligible": [
+            "AM_C",
+            "M_C"
+          ]
+        },
+        {
+          "slot": "AMR",
+          "stratum": "AM",
+          "role": "IW(Su)",
+          "weight_key": "WINGER",
+          "eligible": [
+            "AM_R",
+            "M_R"
+          ]
+        },
+        {
+          "slot": "STC",
+          "stratum": "ST",
+          "role": "AF(At)",
+          "weight_key": "ST",
+          "eligible": [
+            "ST_C"
+          ]
+        }
+      ]
+    },
+    "3-5-2": {
+      "width": "Wide",
+      "slots": [
+        {
+          "slot": "GK",
+          "stratum": "GK",
+          "role": "SK(Su)",
+          "weight_key": "GK",
+          "eligible": [
+            "GK"
+          ]
+        },
+        {
+          "slot": "CB_L",
+          "stratum": "DEF",
+          "role": "WCB(De)",
+          "weight_key": "CB_WIDE",
+          "eligible": [
+            "D_C",
+            "D_L"
+          ]
+        },
+        {
+          "slot": "CB_C",
+          "stratum": "DEF",
+          "role": "BPD(De)",
+          "weight_key": "CB_CORE",
+          "eligible": [
+            "D_C"
+          ]
+        },
+        {
+          "slot": "CB_R",
+          "stratum": "DEF",
+          "role": "WCB(De)",
+          "weight_key": "CB_WIDE",
+          "eligible": [
+            "D_C",
+            "D_R"
+          ]
+        },
+        {
+          "slot": "WBL",
+          "stratum": "WB",
+          "role": "WB(Su)",
+          "weight_key": "WB",
+          "eligible": [
+            "WB_L",
+            "D_L",
+            "M_L"
+          ]
+        },
+        {
+          "slot": "CM_L",
+          "stratum": "MC",
+          "role": "MEZ(Su)",
+          "weight_key": "CM_ENGINE",
+          "eligible": [
+            "M_C",
+            "DM",
+            "AM_C"
+          ]
+        },
+        {
+          "slot": "CM_C",
+          "stratum": "MC",
+          "role": "DLP(De)",
+          "weight_key": "CM_ENGINE",
+          "eligible": [
+            "M_C",
+            "DM"
+          ]
+        },
+        {
+          "slot": "CM_R",
+          "stratum": "MC",
+          "role": "BBM(Su)",
+          "weight_key": "CM_ENGINE",
+          "eligible": [
+            "M_C",
+            "DM"
+          ]
+        },
+        {
+          "slot": "WBR",
+          "stratum": "WB",
+          "role": "WB(At)",
+          "weight_key": "WB",
+          "eligible": [
+            "WB_R",
+            "D_R",
+            "M_R"
+          ]
+        },
+        {
+          "slot": "ST1",
+          "stratum": "ST",
+          "role": "AF(At)",
+          "weight_key": "ST_PAIR",
+          "eligible": [
+            "ST_C"
+          ]
+        },
+        {
+          "slot": "ST2",
+          "stratum": "ST",
+          "role": "DLF(Su)",
+          "weight_key": "ST_PAIR",
+          "eligible": [
+            "ST_C",
+            "AM_C"
+          ]
+        }
+      ]
+    },
+    "4-3-3": {
+      "width": "Fairly Wide",
+      "slots": [
+        {
+          "slot": "GK",
+          "stratum": "GK",
+          "role": "SK(Su)",
+          "weight_key": "GK",
+          "eligible": [
+            "GK"
+          ]
+        },
+        {
+          "slot": "DL",
+          "stratum": "DEF",
+          "role": "FB(Su)",
+          "weight_key": "FB",
+          "eligible": [
+            "D_L",
+            "WB_L"
+          ]
+        },
+        {
+          "slot": "DCL",
+          "stratum": "DEF",
+          "role": "CD(De)",
+          "weight_key": "CB",
+          "eligible": [
+            "D_C"
+          ]
+        },
+        {
+          "slot": "DCR",
+          "stratum": "DEF",
+          "role": "BPD(De)",
+          "weight_key": "CB",
+          "eligible": [
+            "D_C"
+          ]
+        },
+        {
+          "slot": "DR",
+          "stratum": "DEF",
+          "role": "IWB(De)",
+          "weight_key": "FB",
+          "eligible": [
+            "D_R",
+            "WB_R"
+          ]
+        },
+        {
+          "slot": "DM",
+          "stratum": "DM",
+          "role": "DM(De)",
+          "weight_key": "CM_TRI",
+          "eligible": [
+            "DM",
+            "M_C"
+          ]
+        },
+        {
+          "slot": "MCL",
+          "stratum": "MC",
+          "role": "BBM(Su)",
+          "weight_key": "CM_TRI",
+          "eligible": [
+            "M_C",
+            "DM"
+          ]
+        },
+        {
+          "slot": "MCR",
+          "stratum": "MC",
+          "role": "MEZ(Su)",
+          "weight_key": "CM_TRI",
+          "eligible": [
+            "M_C",
+            "AM_C"
+          ]
+        },
+        {
+          "slot": "AML",
+          "stratum": "AM",
+          "role": "IF(At)",
+          "weight_key": "WING",
+          "eligible": [
+            "AM_L",
+            "M_L"
+          ]
+        },
+        {
+          "slot": "STC",
+          "stratum": "ST",
+          "role": "AF(At)",
+          "weight_key": "ST",
+          "eligible": [
+            "ST_C"
+          ]
+        },
+        {
+          "slot": "AMR",
+          "stratum": "AM",
+          "role": "IW(Su)",
+          "weight_key": "WING",
+          "eligible": [
+            "AM_R",
+            "M_R"
+          ]
+        }
+      ]
+    }
+  }
+}
