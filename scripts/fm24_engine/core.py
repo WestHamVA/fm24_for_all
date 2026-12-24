@@ -76,6 +76,10 @@ ROLE_PI_LIBRARY: dict[str, dict[str, str]] = {
         "pis": "Sit Narrower, Stay Further Forward, Shoot More Often (if high Finishing)",
         "why": "Cuts inside onto stronger foot to act as a second goal-scoring threat.",
     },
+    "W(Su)": {
+        "pis": "Stay Wider, Cross More Often, Cross From Byline",
+        "why": "Holds true touchline width in 4-4-2 and feeds early/byline service to the twin strikers.",
+    },
     "IW(Su)": {
         "pis": "Sit Narrower, Cross More Often, Roam From Position",
         "why": "Drifts inside to combine with the #10/CMs while opening overlap lanes.",
@@ -213,9 +217,79 @@ def load_html_rows(path: Path) -> tuple[list[dict[str, str]], dict[str, Any]]:
     }
 
 
+def classify_hg_status(raw_status: str) -> str:
+    s = (raw_status or "").strip().lower()
+    if "trained at club" in s or s == "hgc":
+        return "HGC"
+    if "trained in nation" in s or "trained in country" in s or s == "hgn":
+        return "HGN"
+    if not s or s == "-":
+        return "NONE"
+    return "NONE"
+
+
+def load_homegrown_html(path: Path | None) -> tuple[dict[str, str], dict[str, str]]:
+    """Parse FM24 data/exports/homegrown.html -> (status_map, due_date_map)."""
+    if not path or not path.exists():
+        return {}, {}
+    rows, _ = load_html_rows(path)
+    status_map: dict[str, str] = {}
+    due_map: dict[str, str] = {}
+    for row in rows:
+        name = (row.get("Name") or "").strip()
+        if not name:
+            continue
+        raw_st = row.get("Home Grown Status") or row.get("HomeGrown") or ""
+        due = (row.get("Due Date") or "").strip()
+        status_map[name.lower()] = classify_hg_status(raw_st)
+        if due and due != "-":
+            due_map[name.lower()] = due
+    return status_map, due_map
+
+
+def parse_transfer_value_m(val: str) -> float | None:
+    """Parse FM24 Transfer Value string (e.g. '$70K - $400K', '$64M - $88M', '$0') into midpoint $M."""
+    s = str(val or "").strip()
+    if not s or s in ("-", "N/A", "Not for sale"):
+        return None
+    nums = re.findall(r"([0-9]+(?:\.[0-9]+)?)\s*([KMBkmb]?)", s)
+    vals: list[float] = []
+    for num_s, unit in nums:
+        n = float(num_s)
+        u = unit.upper()
+        if u == "B":
+            vals.append(n * 1000.0)
+        elif u == "M":
+            vals.append(n)
+        elif u == "K":
+            vals.append(n / 1000.0)
+        else:
+            vals.append(n / 1_000_000.0 if n >= 1000 else n)
+    if not vals:
+        return None
+    return round(sum(vals) / len(vals), 3)
+
+
+def load_homegrown_values(path: Path | None) -> dict[str, str]:
+    """Parse Transfer Value map (name.lower() -> raw value string) from homegrown.html."""
+    if not path or not path.exists():
+        return {}
+    rows, _ = load_html_rows(path)
+    val_map: dict[str, str] = {}
+    for row in rows:
+        name = (row.get("Name") or "").strip()
+        tv = (row.get("Transfer Value") or row.get("Value") or "").strip()
+        if name and tv and tv != "-":
+            val_map[name.lower()] = tv
+    return val_map
+
+
 def load_homegrown_sidecar(path: Path | None) -> dict[str, str]:
     if not path or not path.exists():
         return {}
+    if path.suffix.lower() in (".html", ".htm"):
+        st, _ = load_homegrown_html(path)
+        return st
     mapping: dict[str, str] = {}
     with path.open("r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
@@ -347,6 +421,8 @@ def score_player(
     hg_map: dict[str, str],
     source_tag: str = "senior",
     perf_cfg: dict[str, Any] = DEFAULT_PERF_CFG,
+    hg_due_map: dict[str, str] | None = None,
+    hg_value_map: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     name = row["Name"].strip()
     pos = row.get("Position", "").strip()
@@ -455,8 +531,12 @@ def score_player(
         "inf": inf,
         "expires": expires,
         "wage": (row.get("Wage") or "").strip(),
-        "value": (row.get("Transfer Value") or row.get("Value") or "").strip(),
-        "hg_status": hg_map.get(name.lower(), "UNKNOWN"),
+        "value": (row.get("Transfer Value") or row.get("Value") or "").strip() or (hg_value_map or {}).get(name.lower(), ""),
+        "value_m": parse_transfer_value_m(
+            (row.get("Transfer Value") or row.get("Value") or "").strip() or (hg_value_map or {}).get(name.lower(), "")
+        ),
+        "hg_status": hg_map.get(name.lower(), "NONE" if hg_map else "UNKNOWN"),
+        "hg_due_date": (hg_due_map or {}).get(name.lower(), ""),
         "source": source_tag,
         "gk_score": gk_score,
         "role_scores": role_scores,
@@ -518,41 +598,79 @@ def build_strict_lineup(
     form: str,
 ) -> dict[str, Any]:
     slots = tactics_cfg["formations"][form]["slots"]
-    registered = [p for p in senior_players if p.get("inf", "").strip() != "Unr"]
+    registered = [p for p in senior_players if p.get("inf", "").strip().upper() not in {"UNR", "LST", "LOA"}]
     # Fallback only if filtering Unr leaves zero players
     pool_base = registered if len(registered) >= 11 else senior_players
-    used: set[str] = set()
-    xi: list[dict[str, Any]] = []
+    # Build top-K candidate lists per slot (strictly fit > injured; natural > fallback)
+    def _cand_val(p: dict[str, Any], sname: str, is_nat: bool) -> float:
+        base = p["slot_scores"][form][sname]["score"]
+        if p["inf"] == "Inj":
+            base -= 100.0
+        if not is_nat:
+            base -= 15.0
+        return base
 
+    slot_cands: list[list[tuple[float, dict[str, Any], bool]]] = []
     for slot in slots:
         sname = slot["slot"]
         wk = slot["weight_key"]
-        role = slot["role"]
         if wk == "GK":
-            nat_cands = [p for p in pool_base if p["is_gk"] and p["name"] not in used]
-            fallback_cands: list[dict[str, Any]] = []
+            nat = [p for p in pool_base if p["is_gk"]]
+            c_list = [(_cand_val(p, sname, True), p, True) for p in nat]
         else:
-            nat_cands = [
-                p for p in pool_base
-                if not p["is_gk"] and p["name"] not in used and p["slot_scores"][form][sname]["eligible"]
-            ]
-            fallback_cands = [
-                p for p in pool_base
-                if not p["is_gk"] and p["name"] not in used
-            ]
+            nat = [p for p in pool_base if not p["is_gk"] and p["slot_scores"][form][sname]["eligible"]]
+            if nat:
+                c_list = [(_cand_val(p, sname, True), p, True) for p in nat]
+            else:
+                fb = [p for p in pool_base if not p["is_gk"]]
+                c_list = [(_cand_val(p, sname, False), p, False) for p in fb]
+        c_list.sort(key=lambda t: -t[0])
+        slot_cands.append(c_list[:5])  # top-5 per slot keeps branch-and-bound instant
 
-        pool = nat_cands if nat_cands else fallback_cands
-        if not pool:
+    # Solve most-constrained slots first for fast optimal assignment
+    order_idx = sorted(range(len(slots)), key=lambda i: len(slot_cands[i]))
+    suffix_max = [0.0] * (len(order_idx) + 1)
+    for pos_i in range(len(order_idx) - 1, -1, -1):
+        si = order_idx[pos_i]
+        top_v = slot_cands[si][0][0] if slot_cands[si] else 0.0
+        suffix_max[pos_i] = suffix_max[pos_i + 1] + top_v
+
+    best_total = -1e9
+    best_assign: dict[int, tuple[dict[str, Any], bool]] = {}
+    curr_used: set[str] = set()
+    curr_assign: dict[int, tuple[dict[str, Any], bool]] = {}
+
+    def _dfs(pos_i: int, curr_sum: float) -> None:
+        nonlocal best_total, best_assign
+        if pos_i == len(order_idx):
+            if curr_sum > best_total:
+                best_total = curr_sum
+                best_assign = dict(curr_assign)
+            return
+        if curr_sum + suffix_max[pos_i] <= best_total + 1e-9:
+            return
+        si = order_idx[pos_i]
+        for val, cand_p, is_nat in slot_cands[si]:
+            nm = cand_p["name"]
+            if nm in curr_used:
+                continue
+            curr_used.add(nm)
+            curr_assign[si] = (cand_p, is_nat)
+            _dfs(pos_i + 1, curr_sum + val)
+            del curr_assign[si]
+            curr_used.remove(nm)
+
+    _dfs(0, 0.0)
+
+    used: set[str] = set()
+    xi: list[dict[str, Any]] = []
+    for i, slot in enumerate(slots):
+        if i not in best_assign:
             continue
-        is_fallback = not bool(nat_cands)
-
-        pool.sort(
-            key=lambda p: (
-                1 if p["inf"] == "Inj" else 0,
-                -p["slot_scores"][form][sname]["score"],
-            )
-        )
-        pick = pool[0]
+        pick, is_nat = best_assign[i]
+        sname = slot["slot"]
+        wk = slot["weight_key"]
+        role = slot["role"]
         used.add(pick["name"])
         sinfo = pick["slot_scores"][form][sname]
         xi.append({
@@ -567,6 +685,7 @@ def build_strict_lineup(
             "inf": pick["inf"],
             "expires": pick["expires"],
             "hg_status": pick["hg_status"],
+            "hg_due_date": pick.get("hg_due_date", ""),
             "joker": pick["is_joker"],
             "attr_score": sinfo["attr_score"],
             "perf_score": sinfo["perf_score"],
@@ -574,7 +693,7 @@ def build_strict_lineup(
             "perf_share": sinfo["perf_share"],
             "sample_tier": sinfo.get("sample_tier", "LOW"),
             "score": sinfo["score"],
-            "natural_fit": not is_fallback,
+            "natural_fit": is_nat,
             "player_ref": pick,
         })
 
@@ -629,7 +748,7 @@ def build_strict_lineup(
         })
 
     unregistered = [p for p in senior_players if p.get("inf", "").strip() == "Unr"]
-    senior_reserves = [p for p in senior_players if p["name"] not in used and p.get("inf", "").strip() != "Unr"]
+    senior_reserves = [p for p in senior_players if p["name"] not in used and p.get("inf", "").strip().upper() not in {"UNR", "LST", "LOA"}]
     return {"xi": xi, "bench_9": bench, "senior_reserves": senior_reserves, "unregistered": unregistered}
 
 
@@ -761,3 +880,11 @@ def top_perf_edges(
 
 def utc_now_str() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+
+# Unified squad decision thresholds (SINGLE SOURCE OF TRUTH across all reports)
+YOUTH_DEV_FLOOR_OUTFIELD = 12.2
+YOUTH_DEV_FLOOR_GK = 12.0
+SURPLUS_KEEP_FLOOR_OUTFIELD = 13.8
+SURPLUS_KEEP_FLOOR_GK = 13.2
+LOW_VALUE_EXPIRING_M = 3.0

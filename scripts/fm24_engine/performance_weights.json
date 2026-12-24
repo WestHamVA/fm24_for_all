@@ -1,5 +1,5 @@
 {
-  "version": "0.0.8",
+  "version": "0.1.4",
   "description": "Per-role FM24 per-90 performance weights with hard 270-min gate and Empirical-Bayes shrinkage (K=900 mins) toward role prior 13.0.",
   "blend_config": {
     "senior_max_perf_share": 0.35,
@@ -288,6 +288,16 @@
       "ShT/90": 1.0,
       "Hdrs W/90": 0.9,
       "Pas %": 0.9,
+      "Poss Lost/90": -0.5
+    },
+    "W(Su)": {
+      "Sprints/90": 1.6,
+      "Cr C/A": 1.6,
+      "Drb/90": 1.5,
+      "xA/90": 1.5,
+      "K Ps/90": 1.4,
+      "Ch C/90": 1.2,
+      "Pr passes/90": 1.1,
       "Poss Lost/90": -0.5
     }
   }

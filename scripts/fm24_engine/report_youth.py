@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from .core import YOUTH_DEV_FLOOR_OUTFIELD
 from .core import TARGET_DEPTH_MINS, utc_now_str
 
 
@@ -9,6 +10,7 @@ def evaluate_youth_squad(
     youth_players: list[dict[str, Any]],
     senior_players: list[dict[str, Any]],
     lineups: dict[str, dict[str, Any]],
+    max_youth_age: int = 21,
 ) -> dict[str, Any]:
     """
     Classify youth into 4 clear pathways matching club policy:
@@ -21,7 +23,12 @@ def evaluate_youth_squad(
       4. SELL / RELEASE: Aging out (21+) with low score / no clear pathway.
     """
     senior_names = {s["name"].lower() for s in senior_players}
-    youth_players = [yp for yp in youth_players if yp["name"].lower() not in senior_names]
+    youth_players = [
+        yp for yp in youth_players
+        if yp["name"].lower() not in senior_names
+        and (yp["age"] == 0 or yp["age"] <= max_youth_age)
+        and (yp.get("inf") or "").strip().upper() not in {"UNR", "LST", "LOA"}
+    ]
     if not youth_players:
         return {"present": False, "promoted_top3": [], "all_evaluated": []}
 
@@ -101,7 +108,7 @@ def evaluate_youth_squad(
     for item in evaluated:
         if len(promoted_top3) >= 3:
             break
-        if item["best_score"] < 12.0:
+        if item["best_score"] < YOUTH_DEV_FLOOR_OUTFIELD:
             continue
         primary_g = item["groups"][0] if item["groups"] else "ANY"
         if primary_g not in used_groups or len(evaluated) <= 3:
@@ -119,7 +126,7 @@ def evaluate_youth_squad(
             break
         if item["decision"]:
             continue
-        if item["best_score"] >= 11.5:
+        if item["best_score"] >= YOUTH_DEV_FLOOR_OUTFIELD:
             item["decision"] = "PROMOTE (SENIOR RESERVE - CARABAO/FA)"
             item["rationale"] = (
                 f"Top-3 ready prospect (score {item['best_score']:.2f}); senior reserve & Carabao/FA starter "
@@ -133,10 +140,10 @@ def evaluate_youth_squad(
             continue
         age = item["age"]
         sc = item["best_score"]
-        if age >= 21 and sc < 12.8:
+        if age >= 21 and sc < YOUTH_DEV_FLOOR_OUTFIELD:
             item["decision"] = "SELL / RELEASE"
             item["rationale"] = f"Age {age} with role score {sc:.2f} — below senior trajectory; cash in or release."
-        elif age >= 19 and sc >= 12.2:
+        elif age >= 19 and sc >= YOUTH_DEV_FLOOR_OUTFIELD:
             item["decision"] = "LOAN OUT (NEED MINUTES)"
             item["rationale"] = (
                 f"Ready for senior football (age {age}, score {sc:.2f}) but blocked from top-3 reserve slots; "
@@ -148,12 +155,9 @@ def evaluate_youth_squad(
                 f"High-upside U19 (age {age}, score {sc:.2f}); keep in U19 for full training/matches — "
                 f"call up ONLY if XI + Subs are unavailable."
             )
-        elif age <= 20:
-            item["decision"] = "LOAN OUT (NEED MINUTES)"
-            item["rationale"] = f"Age {age} (score {sc:.2f}); needs competitive loan minutes to prove senior upside."
         else:
             item["decision"] = "SELL / RELEASE"
-            item["rationale"] = f"Age {age} (score {sc:.2f}); redundant profile with no clear senior pathway."
+            item["rationale"] = f"Age {age} with low role score ({sc:.2f}); below development floor — sell/release instead of loaning."
 
     order = {
         "PROMOTE (SENIOR RESERVE - CARABAO/FA)": 0,

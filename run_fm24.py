@@ -29,12 +29,15 @@ from fm24_engine.core import (
     build_strict_lineup,
     detect_season_window,
     evaluate_unregistered_players,
-    load_homegrown_sidecar,
+    load_homegrown_html,
+    load_homegrown_values,
     load_html_rows,
     score_player,
     utc_now_str,
 )
 from fm24_engine.report_scouting import evaluate_scouted_targets
+from fm24_engine.report_final_signoff import render_report_3_signoff
+from fm24_engine.report_sortable_html import render_sortable_transfers_html
 from fm24_engine.report_two_clean import render_report_1_formations, render_report_2_transfers
 from fm24_engine.report_youth import evaluate_youth_squad
 
@@ -66,12 +69,15 @@ def main() -> None:
     ap.add_argument("--squad", type=Path, default=Path("data/exports/current_squad.html"))
     ap.add_argument("--youth", type=Path, default=Path("data/exports/youth_squad.html"))
     ap.add_argument("--scouted", type=Path, default=Path("data/exports/scouted_players.html"))
-    ap.add_argument("--homegrown", type=Path, default=Path("data/exports/homegrown.csv"))
+    ap.add_argument("--homegrown", type=Path, default=Path("data/exports/homegrown.html"))
+    ap.add_argument("--after", type=Path, default=Path("data/exports/a_current_squad.html"))
     ap.add_argument("--weights", type=Path, default=Path("scripts/v0.0.2/role_weights.json"))
     ap.add_argument("--tactics", type=Path, default=Path("scripts/v0.0.2/tactics_presets.json"))
     ap.add_argument("--out-dir", type=Path, default=Path("reports"))
     ap.add_argument("--window", choices=["auto", "winter", "summer"], default="auto")
-    ap.add_argument("--init-hg", action="store_true")
+    ap.add_argument("--vs", choices=["4-2-3-1", "4-3-3", "3-5-2", "4-4-2"], default=None, help="Highlight weekend counter tactic")
+    ap.add_argument("--history", type=Path, default=Path("data/processed/history.json"), help="Run-to-run squad trend log")
+    ap.add_argument("--max-youth-age", type=int, default=21, help="Max age for Carabao/FA youth reserves (default: 21)")
     ap.add_argument("--keep-old", action="store_true", help="Do not delete legacy 00-06/CHAIRMAN_BRIEFING files")
     args = ap.parse_args()
 
@@ -83,25 +89,24 @@ def main() -> None:
 
     weights_cfg = json.loads(args.weights.read_text(encoding="utf-8"))
     tactics_cfg = json.loads(args.tactics.read_text(encoding="utf-8"))
-    hg_map = load_homegrown_sidecar(args.homegrown)
+    hg_map, hg_due_map = load_homegrown_html(args.homegrown)
+    hg_value_map = load_homegrown_values(args.homegrown)
 
     senior_rows, senior_meta = load_html_rows(args.squad)
     youth_rows, youth_meta = load_html_rows(args.youth)
     scout_rows, scout_meta = load_html_rows(args.scouted)
 
-    senior_players = [score_player(r, weights_cfg, tactics_cfg, hg_map, "senior") for r in senior_rows]
-    youth_players = [score_player(r, weights_cfg, tactics_cfg, hg_map, "youth") for r in youth_rows]
-    scout_players = [score_player(r, weights_cfg, tactics_cfg, hg_map, "scouted") for r in scout_rows]
+    senior_players = [score_player(r, weights_cfg, tactics_cfg, hg_map, "senior", hg_due_map=hg_due_map, hg_value_map=hg_value_map) for r in senior_rows]
+    youth_players = [score_player(r, weights_cfg, tactics_cfg, hg_map, "youth", hg_due_map=hg_due_map, hg_value_map=hg_value_map) for r in youth_rows]
+    scout_players = [score_player(r, weights_cfg, tactics_cfg, hg_map, "scouted", hg_due_map=hg_due_map) for r in scout_rows]
 
-    if args.init_hg:
-        write_hg_template(args.homegrown, senior_players, youth_players)
 
     lineups = {
         form: build_strict_lineup(senior_players, tactics_cfg, form)
         for form in tactics_cfg["formations"]
     }
     unregistered_eval = evaluate_unregistered_players(senior_players, lineups)
-    youth_analysis = evaluate_youth_squad(youth_players, senior_players, lineups)
+    youth_analysis = evaluate_youth_squad(youth_players, senior_players, lineups, max_youth_age=args.max_youth_age)
     scout_analysis = evaluate_scouted_targets(
         scout_players, senior_players, youth_analysis, lineups, weights_cfg
     )
@@ -127,9 +132,53 @@ def main() -> None:
             if p.exists():
                 p.unlink()
 
+    # Lightweight window-to-window diff tracker
+    reg_p = [p for p in senior_players if p.get("inf", "").strip() != "Unr"]
+    hgc_c = sum(1 for p in reg_p if p.get("hg_status") == "HGC")
+    hgn_c = sum(1 for p in reg_p if p.get("hg_status") == "HGN")
+    hg_tot = hgc_c + hgn_c if hg_map else None
+    avg_age = round(sum(p["age"] for p in reg_p if p["age"] > 0) / max(1, sum(1 for p in reg_p if p["age"] > 0)), 1)
+    avg_xis = {
+        f: round(sum(x["score"] for x in d["xi"]) / max(1, len(d["xi"])), 2)
+        for f, d in lineups.items()
+    }
+    avg_all_xi = round(sum(avg_xis.values()) / max(1, len(avg_xis)), 2)
+
+    curr_entry = {
+        "ts": utc_now_str(),
+        "window": window_info["window"],
+        "reg_count": len(reg_p),
+        "hg_total": hg_tot,
+        "avg_age": avg_age,
+        "avg_xi_overall": avg_all_xi,
+        "avg_xi": avg_xis,
+    }
+    hist: list[dict[str, Any]] = []
+    if args.history.exists():
+        try:
+            hist = json.loads(args.history.read_text(encoding="utf-8"))
+        except Exception:
+            hist = []
+    diff_line = ""
+    if hist:
+        prev = hist[-1]
+        d_xi = avg_all_xi - prev.get("avg_xi_overall", avg_all_xi)
+        d_age = avg_age - prev.get("avg_age", avg_age)
+        hg_prev = prev.get("hg_total")
+        hg_diff = f" | HG `{hg_prev}` -> `{hg_tot}`" if (hg_prev is not None and hg_tot is not None) else ""
+        diff_line = f"Avg XI `{prev.get('avg_xi_overall', 0):.2f}` -> **`{avg_all_xi:.2f}`** (`{d_xi:+.2f}`) | Avg Age `{d_age:+.1f}`{hg_diff} *(vs {prev.get('ts', 'prev')})*"
+    else:
+        diff_line = f"Baseline recorded (Avg XI **`{avg_all_xi:.2f}`**, Avg Age `{avg_age}`)"
+
+    hist.append(curr_entry)
+    hist = hist[-30:]  # keep last 30 runs
+    args.history.parent.mkdir(parents=True, exist_ok=True)
+    args.history.write_text(json.dumps(hist, indent=2), encoding="utf-8")
+
     (out / "01_FORMATIONS_AND_LINEUPS.md").write_text(
         render_report_1_formations(
-            senior_players, lineups, tactics_cfg, youth_analysis, unregistered_eval, bool(hg_map)
+            senior_players, lineups, tactics_cfg, youth_analysis, unregistered_eval,
+            bool(hg_map), vs_opp=args.vs, diff_line=diff_line
         ),
         encoding="utf-8",
     )
@@ -140,6 +189,28 @@ def main() -> None:
         ),
         encoding="utf-8",
     )
+    (out / "02_TRANSFERS_SORTABLE.html").write_text(
+        render_sortable_transfers_html(
+            senior_players, lineups, window_info, scout_analysis,
+            unregistered_eval, bool(hg_map)
+        ),
+        encoding="utf-8",
+    )
+
+    after_report_path = None
+    if args.after and args.after.exists():
+        after_rows, _ = load_html_rows(args.after)
+        if after_rows:
+            after_players = [
+                score_player(r, weights_cfg, tactics_cfg, hg_map, "senior", hg_due_map=hg_due_map, hg_value_map=hg_value_map)
+                for r in after_rows
+            ]
+            after_lineups = {f: build_strict_lineup(after_players, tactics_cfg, f) for f in tactics_cfg["formations"]}
+            after_report_path = out / "03_FINAL_SIGN_OFF.md"
+            after_report_path.write_text(
+                render_report_3_signoff(senior_players, after_players, lineups, after_lineups, bool(hg_map)),
+                encoding="utf-8",
+            )
 
     snapshot = {
         "generated_at": utc_now_str(),
@@ -159,6 +230,10 @@ def main() -> None:
     print("=" * 60)
     print(f"1. {out / '01_FORMATIONS_AND_LINEUPS.md'}")
     print(f"2. {out / '02_TRANSFERS_SELL_AND_REPLACE.md'}")
+    print(f"3. {out / '02_TRANSFERS_SORTABLE.html'}  (click column headers to sort)")
+    if after_report_path:
+        print(f"4. {after_report_path}  (final pre-season sign-off)")
+    print(f"   {diff_line}")
 
 
 if __name__ == "__main__":

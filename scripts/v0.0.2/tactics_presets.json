@@ -361,6 +361,117 @@
           ]
         }
       ]
+    },
+    "4-4-2": {
+      "width": "Fairly Wide",
+      "slots": [
+        {
+          "slot": "GK",
+          "stratum": "GK",
+          "role": "SK(Su)",
+          "weight_key": "GK",
+          "eligible": [
+            "GK"
+          ]
+        },
+        {
+          "slot": "DL",
+          "stratum": "DEF",
+          "role": "FB(Su)",
+          "weight_key": "FB",
+          "eligible": [
+            "D_L",
+            "WB_L"
+          ]
+        },
+        {
+          "slot": "DCL",
+          "stratum": "DEF",
+          "role": "CD(De)",
+          "weight_key": "CB",
+          "eligible": [
+            "D_C"
+          ]
+        },
+        {
+          "slot": "DCR",
+          "stratum": "DEF",
+          "role": "BPD(De)",
+          "weight_key": "CB",
+          "eligible": [
+            "D_C"
+          ]
+        },
+        {
+          "slot": "DR",
+          "stratum": "DEF",
+          "role": "WB(Su)",
+          "weight_key": "FB",
+          "eligible": [
+            "D_R",
+            "WB_R"
+          ]
+        },
+        {
+          "slot": "ML",
+          "stratum": "MID",
+          "role": "IW(Su)",
+          "weight_key": "WM",
+          "eligible": [
+            "M_L",
+            "AM_L"
+          ]
+        },
+        {
+          "slot": "MCL",
+          "stratum": "MID",
+          "role": "DLP(De)",
+          "weight_key": "CM_PAIR",
+          "eligible": [
+            "M_C",
+            "DM"
+          ]
+        },
+        {
+          "slot": "MCR",
+          "stratum": "MID",
+          "role": "BBM(Su)",
+          "weight_key": "CM_PAIR",
+          "eligible": [
+            "M_C",
+            "DM"
+          ]
+        },
+        {
+          "slot": "MR",
+          "stratum": "MID",
+          "role": "W(Su)",
+          "weight_key": "WM",
+          "eligible": [
+            "M_R",
+            "AM_R"
+          ]
+        },
+        {
+          "slot": "ST1",
+          "stratum": "ST",
+          "role": "AF(At)",
+          "weight_key": "ST_PAIR",
+          "eligible": [
+            "ST_C"
+          ]
+        },
+        {
+          "slot": "ST2",
+          "stratum": "ST",
+          "role": "DLF(Su)",
+          "weight_key": "ST_PAIR",
+          "eligible": [
+            "ST_C",
+            "AM_C"
+          ]
+        }
+      ]
     }
   }
 }
